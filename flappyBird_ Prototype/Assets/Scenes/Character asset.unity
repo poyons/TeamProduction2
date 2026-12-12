@@ -366,6 +366,7 @@ GameObject:
   - component: {fileID: 1321533738}
   - component: {fileID: 1321533740}
   - component: {fileID: 1321533741}
+  - component: {fileID: 1321533742}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -431,6 +432,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74a273223e8737449a60071ba0b1c016, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipeDestroy
+--- !u!114 &1321533742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1321533737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a2bb5ce4c6b4b141ad777a9984eb050, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GhostManager
+  ghostPrefab: {fileID: 8514420093716520011, guid: 7c3e91b5a2d84f60b19e5d0a8c4f2e73, type: 3}
+  ghostCount: 3
+  ghostAlpha: 0.4
 --- !u!1 &2064309868
 GameObject:
   m_ObjectHideFlags: 0
@@ -446,6 +462,7 @@ GameObject:
   - component: {fileID: 2064309874}
   - component: {fileID: 2064309876}
   - component: {fileID: 2064309877}
+  - component: {fileID: 2064309878}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -664,6 +681,18 @@ MonoBehaviour:
   score: 0
   resultSceneName: TexsScene
   deadLine: -5.5
+--- !u!114 &2064309878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2064309868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0544a834250b8e64db23ea314c6d6c32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GhostRecorder
 --- !u!1001 &7450592172100437129
 PrefabInstance:
   m_ObjectHideFlags: 0
