@@ -5,43 +5,52 @@ public class PlayerMovement : MonoBehaviour
 {
     public Vector3 velocity;
     public PlayerInput input;
-    private float VerticalSpeed;
     [SerializeField] private float HorizontalSpeed = 5.0f;
     public int jumpPower = 5;
+    [SerializeField] private float maxFallSpeed = 6f;
+    [SerializeField] private float snap = 1.7f;
 
     public Vector2 playerPosition;
     [SerializeField] BackGroundGenerate backGroundGenerate;
+
+    private Rigidbody2D rb;
+    private bool isJump = false;
+
     void Start()
     {
-        VerticalSpeed = 0f;
+        rb = GetComponent<Rigidbody2D>();
+        rb.freezeRotation = true;
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+        rb.gravityScale = snap * snap;
+        rb.linearDamping = 0f;
     }
 
-    // Update is called once per frame
     void Update()
     {
         playerPosition = transform.position;
-        transform.Translate(velocity * Time.deltaTime);
-        velocity = new Vector3(HorizontalSpeed, VerticalSpeed, 0);
+
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            VerticalSpeed = jumpPower;
-        }
-        VerticalSpeed += Physics.gravity.y * Time.deltaTime;
-        if (VerticalSpeed < -6f)
-        {
-            VerticalSpeed = -6f;
+            isJump = true;
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    void FixedUpdate()
     {
-        if (collision.gameObject.tag == "Pipe")
+        float verticalSpeed = rb.linearVelocity.y;
+
+        if (isJump)
         {
-            gameObject.SetActive(false);
+            verticalSpeed = jumpPower * snap;
+            isJump = false;
         }
-        if (collision.gameObject.tag == "ScoreTrigger")
+
+        if (verticalSpeed < -maxFallSpeed * snap)
         {
-            Debug.Log("sukoa");
+            verticalSpeed = -maxFallSpeed * snap;
         }
+
+        rb.linearVelocity = new Vector2(HorizontalSpeed, verticalSpeed);
+        velocity = rb.linearVelocity;
     }
 }

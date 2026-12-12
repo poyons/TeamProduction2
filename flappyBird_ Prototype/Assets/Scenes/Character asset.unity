@@ -365,6 +365,7 @@ GameObject:
   - component: {fileID: 1321533739}
   - component: {fileID: 1321533738}
   - component: {fileID: 1321533740}
+  - component: {fileID: 1321533741}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -385,6 +386,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipeGenerate
   pipePrefabs: {fileID: 9211467358312895179, guid: 784aa79ea1ad15a4694afdac414b3a63, type: 3}
+  player: {fileID: 2064309870}
+  spawnDistance: 10
+  pipeInterval: 5
+  _pipeGenerate: {fileID: 1321533738}
+  _targetPosition: {x: 0, y: 0, z: 0}
 --- !u!4 &1321533739
 Transform:
   m_ObjectHideFlags: 0
@@ -413,6 +419,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackGroundGenerate
   BGPrefabs: {fileID: 3959035621831868375, guid: aaaa34af89a9313498e0890c2b61539d, type: 3}
+--- !u!114 &1321533741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1321533737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74a273223e8737449a60071ba0b1c016, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PipeDestroy
 --- !u!1 &2064309868
 GameObject:
   m_ObjectHideFlags: 0
@@ -423,10 +441,11 @@ GameObject:
   m_Component:
   - component: {fileID: 2064309870}
   - component: {fileID: 2064309869}
-  - component: {fileID: 2064309872}
   - component: {fileID: 2064309871}
   - component: {fileID: 2064309873}
   - component: {fileID: 2064309874}
+  - component: {fileID: 2064309876}
+  - component: {fileID: 2064309877}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -538,26 +557,6 @@ MonoBehaviour:
   m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
---- !u!114 &2064309872
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2064309868}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ffef0bff3df37145a80179b179718bf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  velocity: {x: 0, y: 0, z: 0}
-  input: {fileID: 2064309871}
-  HorizontalSpeed: 5
-  jumpPower: 5
-  playerPosition: {x: 0, y: 0}
-  generatePlayerPosition: {x: 0, y: 0}
-  _pipeGenerate: {fileID: 1321533738}
-  backGroundGenerate: {fileID: 1321533740}
 --- !u!61 &2064309873
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -616,7 +615,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 2
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
@@ -631,6 +630,40 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &2064309876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2064309868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20ecc30f6e6874e4a8fa6f5e118d9614, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  velocity: {x: 0, y: 0, z: 0}
+  input: {fileID: 2064309871}
+  HorizontalSpeed: 5
+  jumpPower: 5
+  maxFallSpeed: 6
+  playerPosition: {x: 0, y: 0}
+  backGroundGenerate: {fileID: 1321533740}
+--- !u!114 &2064309877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2064309868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5003f4942d796414499c5c616a8c56a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerScore
+  score: 0
+  resultSceneName: TexsScene
+  deadLine: -5.5
 --- !u!1001 &7450592172100437129
 PrefabInstance:
   m_ObjectHideFlags: 0
