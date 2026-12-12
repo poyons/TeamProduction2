@@ -11,6 +11,7 @@ public class PlayerMovement : MonoBehaviour
 
     public Vector2 playerPosition;
     [SerializeField] BackGroundGenerate backGroundGenerate;
+
     void Start()
     {
         VerticalSpeed = 0f;
