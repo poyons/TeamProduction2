@@ -387,6 +387,9 @@ MonoBehaviour:
   pipePrefabs: {fileID: 9211467358312895179, guid: 784aa79ea1ad15a4694afdac414b3a63, type: 3}
   player: {fileID: 2064309870}
   spawnDistance: 10
+  pipeInterval: 5
+  _pipeGenerate: {fileID: 1321533738}
+  _targetPosition: {x: 0, y: 0, z: 0}
 --- !u!4 &1321533739
 Transform:
   m_ObjectHideFlags: 0
@@ -557,8 +560,6 @@ MonoBehaviour:
   HorizontalSpeed: 5
   jumpPower: 5
   playerPosition: {x: 0, y: 0}
-  pipeInterval: 5
-  _pipeGenerate: {fileID: 1321533738}
   backGroundGenerate: {fileID: 1321533740}
 --- !u!50 &2064309873
 Rigidbody2D:
