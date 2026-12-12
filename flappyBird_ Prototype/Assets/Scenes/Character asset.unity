@@ -365,7 +365,6 @@ GameObject:
   - component: {fileID: 1321533739}
   - component: {fileID: 1321533738}
   - component: {fileID: 1321533740}
-  - component: {fileID: 1321533741}
   - component: {fileID: 1321533742}
   m_Layer: 0
   m_Name: GameManager
@@ -420,18 +419,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackGroundGenerate
   BGPrefabs: {fileID: 3959035621831868375, guid: aaaa34af89a9313498e0890c2b61539d, type: 3}
---- !u!114 &1321533741
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1321533737}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 74a273223e8737449a60071ba0b1c016, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PipeDestroy
 --- !u!114 &1321533742
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -465,7 +452,7 @@ GameObject:
   - component: {fileID: 2064309878}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -664,6 +651,7 @@ MonoBehaviour:
   HorizontalSpeed: 5
   jumpPower: 5
   maxFallSpeed: 6
+  snap: 1.7
   playerPosition: {x: 0, y: 0}
   backGroundGenerate: {fileID: 1321533740}
 --- !u!114 &2064309877
@@ -681,6 +669,7 @@ MonoBehaviour:
   score: 0
   resultSceneName: TexsScene
   deadLine: -5.5
+  rankingCount: 5
 --- !u!114 &2064309878
 MonoBehaviour:
   m_ObjectHideFlags: 0
