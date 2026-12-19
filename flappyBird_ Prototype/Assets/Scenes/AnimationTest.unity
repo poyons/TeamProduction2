@@ -738,12 +738,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 2064309868}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ffef0bff3df37145a80179b179718bf, type: 3}
+  m_Script: {fileID: 11500000, guid: 20ecc30f6e6874e4a8fa6f5e118d9614, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   velocity: {x: 0, y: 0, z: 0}
   input: {fileID: 2064309876}
-  HorizontalSpeed: 5
+  horizontalSpeed: 5
   jumpPower: 5
   playerPosition: {x: 0, y: 0}
   backGroundGenerate: {fileID: 1321533740}

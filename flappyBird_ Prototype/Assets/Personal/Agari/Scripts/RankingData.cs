@@ -4,19 +4,11 @@ using System.IO;
 using UnityEngine;
 
 [Serializable]
-public class RankingEntry
-{
-    public int Score;
-    public List<float> GhostX = new List<float>();
-    public List<float> GhostY = new List<float>();
-}
-
-[Serializable]
 public class RankingData
 {
-    public List<RankingEntry> Entries = new List<RankingEntry>();
+    public List<RankingEntry> Entries = new List<RankingEntry>(); //点数の高い順に並べた記録
 
-    public int AddEntry(RankingEntry newEntry, int maxCount)
+    public void AddEntry(RankingEntry newEntry, int maxCount)
     {
         List<RankingEntry> newEntries = new List<RankingEntry>();
         bool isAdded = false;
@@ -24,33 +16,27 @@ public class RankingData
         {
             if (!isAdded && newEntry.Score > entry.Score)
             {
-                newEntries.Add(newEntry);
+                newEntries.Add(newEntry); //自分より低い点数の手前に入れる
                 isAdded = true;
             }
             newEntries.Add(entry);
         }
         if (!isAdded)
         {
-            newEntries.Add(newEntry);
+            newEntries.Add(newEntry); //一番低いときは最後に入れる
         }
 
-        int rank = 0;
         Entries = new List<RankingEntry>();
         for (int i = 0; i < newEntries.Count && i < maxCount; i++)
         {
-            Entries.Add(newEntries[i]);
-            if (newEntries[i] == newEntry)
-            {
-                rank = i + 1;
-            }
+            Entries.Add(newEntries[i]); //上位 maxCount 件だけ残す
         }
-        return rank;
     }
 
     public void Save()
     {
         string saveJson = JsonUtility.ToJson(this);
-        using (StreamWriter streamWriter = new(GetSavePath()))
+        using (StreamWriter streamWriter = new StreamWriter(GetSavePath()))
         {
             streamWriter.Write(saveJson);
         }
@@ -61,7 +47,7 @@ public class RankingData
         string savePath = GetSavePath();
         if (!File.Exists(savePath))
         {
-            return;
+            return; //まだ保存していないときは空のまま
         }
 
         string loadJson;
@@ -70,7 +56,10 @@ public class RankingData
             loadJson = streamReader.ReadToEnd();
         }
         RankingData loadData = JsonUtility.FromJson<RankingData>(loadJson);
-        Entries = loadData.Entries;
+        if (loadData != null)
+        {
+            Entries = loadData.Entries;
+        }
     }
 
     private string GetSavePath()

@@ -1,26 +1,19 @@
+using System;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class PlayerScore : MonoBehaviour
 {
-    public int score = 0;
-    [SerializeField] private string resultSceneName = "TexsScene";
-    [SerializeField] private float deadLine = -5.5f;
-    [SerializeField] private int rankingCount = 5;
+    public int score = 0; //今の点数
+    public Action deadEvent; //死んだときに実行する処理（GameOver が登録する）
+    [SerializeField] private float deadLine = -5.5f; //これより下に落ちたら死ぬ
 
     private bool isDead = false;
-    private GhostRecorder ghostRecorder;
 
-    void Start()
+    private void Update()
     {
-        ghostRecorder = GetComponent<GhostRecorder>();
-    }
-
-    void Update()
-    {
-        if (transform.position.y < deadLine)
+        if (this.transform.position.y < deadLine)
         {
-            GameOver();
+            Dead();
         }
     }
 
@@ -28,55 +21,25 @@ public class PlayerScore : MonoBehaviour
     {
         if (collision.gameObject.tag == "ScoreTrigger")
         {
-            score++;
+            score++; //土管の間を通ったら1点
         }
         if (collision.gameObject.tag == "Pipe")
         {
-            GameOver();
+            Dead(); //土管に当たったら死ぬ
         }
     }
 
-    private void GameOver()
+    private void Dead()
     {
         if (isDead)
         {
-            return;
+            return; //2回目以降は何もしない
         }
         isDead = true;
 
-        PlayerPrefs.SetInt("Score", score);
-        int highScore = PlayerPrefs.GetInt("HighScore", 0);
-        if (score > highScore)
+        if (deadEvent != null)
         {
-            PlayerPrefs.SetInt("HighScore", score);
+            deadEvent();
         }
-
-        SaveRanking();
-
-        SceneManager.LoadScene(resultSceneName);
-    }
-
-    private void SaveRanking()
-    {
-        RankingEntry entry = new RankingEntry();
-        entry.Score = score;
-        if (ghostRecorder != null)
-        {
-            ghostRecorder.StopRecording();
-            entry.GhostX = ghostRecorder.GetGhostX();
-            entry.GhostY = ghostRecorder.GetGhostY();
-        }
-
-        RankingData rankingData = new RankingData();
-        rankingData.Load();
-        int rank = rankingData.AddEntry(entry, rankingCount);
-        rankingData.Save();
-
-        PlayerPrefs.SetInt("Rank", rank);
-    }
-
-    private void OnDestroy()
-    {
-        PlayerPrefs.Save();
     }
 }

@@ -2,9 +2,10 @@ using UnityEngine;
 
 public class CameraMove : MonoBehaviour
 {
-    [SerializeField] private float CameraSpeed = 5f;
-    void Update()
+    [SerializeField] private float cameraSpeed = 5f; //カメラが右へ進む速さ
+
+    private void Update()
     {
-        transform.Translate(new Vector3(CameraSpeed, 0, 0) * Time.deltaTime);
+        this.transform.Translate(new Vector3(cameraSpeed, 0, 0) * Time.deltaTime); //1フレームぶん右へ動かす
     }
 }

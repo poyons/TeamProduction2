@@ -269,7 +269,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5add1bdebf6f24f49bd34a719df3a362, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraMove
-  CameraSpeed: 5
+  cameraSpeed: 5
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -366,6 +366,7 @@ GameObject:
   - component: {fileID: 1321533738}
   - component: {fileID: 1321533740}
   - component: {fileID: 1321533742}
+  - component: {fileID: 1321533750}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -450,6 +451,8 @@ GameObject:
   - component: {fileID: 2064309876}
   - component: {fileID: 2064309877}
   - component: {fileID: 2064309878}
+  - component: {fileID: 2064309880}
+  - component: {fileID: 2064309881}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -457,6 +460,20 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &2064309881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2064309868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc630160bf5993141bc642ddd8bbdccd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameOver
+  resultSceneName: TexsScene
+  rankingCount: 5
 --- !u!212 &2064309869
 SpriteRenderer:
   serializedVersion: 2
@@ -646,14 +663,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20ecc30f6e6874e4a8fa6f5e118d9614, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  velocity: {x: 0, y: 0, z: 0}
-  input: {fileID: 2064309871}
-  HorizontalSpeed: 5
+  horizontalSpeed: 5
   jumpPower: 5
   maxFallSpeed: 6
   snap: 1.7
-  playerPosition: {x: 0, y: 0}
-  backGroundGenerate: {fileID: 1321533740}
 --- !u!114 &2064309877
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -667,9 +680,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScore
   score: 0
-  resultSceneName: TexsScene
   deadLine: -5.5
-  rankingCount: 5
 --- !u!114 &2064309878
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -739,6 +750,34 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: aaaa34af89a9313498e0890c2b61539d, type: 3}
+--- !u!114 &2064309880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2064309868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a9c5e7f1b2d4c68a0e1f2b3c4d5e6f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PipeRecorder
+--- !u!114 &1321533750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1321533737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b2f6d0a4c1e4973b5d6e7f8091a2b3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PipeReplayer
+  player: {fileID: 2064309868}
+  pipePrefab: {fileID: 9211467358312895179, guid: 784aa79ea1ad15a4694afdac414b3a63, type: 3}
+  spawnDistance: 10
+  pipeInterval: 5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
